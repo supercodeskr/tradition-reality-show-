@@ -15,9 +15,30 @@
   --muted:#6a5c48;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font-family:'Manrope',sans-serif;
-  font-weight:400;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html, body {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+#root {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+h1, h2, h3, h4, h5, h6, p, .eyebrow {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
 
 /* Nepali Language Font Support */
 .lang-np { font-family: 'Mukta', 'Manrope', sans-serif; }
