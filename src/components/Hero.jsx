@@ -40,9 +40,10 @@ const Hero = () => {
             
             {/* Cinematic Video Player Prominently Centered */}
             <div className="video-wrapper rv" style={{margin: '30px auto 40px', width: '100%', maxWidth: '800px'}}>
-              <div className="video-thumbnail" style={{padding: 0, border: 'none', background: 'transparent'}}>
+              <div className="video-thumbnail" style={{padding: 0, border: 'none', background: 'var(--ink)'}}>
                 <video 
                   src="/herovideo.mp4" 
+                  poster="/craft1.jpg"
                   autoPlay 
                   loop 
                   muted 
