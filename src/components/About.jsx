@@ -1,0 +1,78 @@
+import { useContext } from 'react';
+import { LanguageContext } from '../LanguageContext';
+
+const About = () => {
+  const { language } = useContext(LanguageContext);
+
+  const content = {
+    EN: {
+      title: "What is TRADITION?",
+      p1: "TRADITION is not just a television program; it is a movement to elevate Nepal’s traditional handicrafts, heritage businesses, and rural entrepreneurs to national and international platforms.",
+      p2: "The deep identity of Nepal is kept alive in the hands of weavers, potters, metalsmiths, painters, and instrument makers. However, they lack market access, branding, and a national stage. Over the course of 10 weeks, artisans from across the country will face challenges in art, branding, and market testing. In the end, one will be crowned— \"Nepal's Best Traditional Entrepreneur\"!",
+      pillarsTitle: "Our 5 Core Pillars",
+      pillars: [
+        { title: "Heritage", desc: "Respecting and preserving Nepal's traditional knowledge." },
+        { title: "Enterprise", desc: "Transforming skills into sustainable and profitable businesses." },
+        { title: "Innovation", desc: "Developing products and designs suited for the modern market." },
+        { title: "Tourism", desc: "Connecting artisan communities with cultural tourism." },
+        { title: "Dignity", desc: "Bestowing national honor upon artisans and local producers." }
+      ]
+    },
+    NP: {
+      title: "TRADITION के हो?",
+      p1: "TRADITION केवल एउटा टेलिभिजन कार्यक्रम होइन; यो नेपालको परम्परागत हस्तकला, सम्पदा व्यवसाय र ग्रामीण उद्यमीहरूलाई राष्ट्रिय तथा अन्तर्राष्ट्रिय मञ्चमा पुर्याउने एक अभियान हो।",
+      p2: "बुनकर, कुमाल, धातुकर्मी, चित्रकार, र वाद्ययन्त्र निर्माताका हातमा नेपालको गहिरो पहिचान जीवित छ। तर उनीहरूसँग बजार पहुँच र ब्रान्डिङको कमी छ। १० हप्तासम्म चल्ने यस रियालिटी प्रतिस्पर्धामा देशभरका शिल्पीहरूले आफ्नो कला, ब्रान्डिङ, र बजार परीक्षणका चुनौतीहरूको सामना गर्नेछन्। अन्तमा, एक जनाले जित्नेछन्— \"नेपालको उत्कृष्ट परम्परागत उद्यमी\" को ताज!",
+      pillarsTitle: "हाम्रा ५ मुख्य आधारस्तम्भहरू (Our Pillars)",
+      pillars: [
+        { title: "सम्पदा", desc: "नेपालको परम्परागत ज्ञानको सम्मान र संरक्षण।" },
+        { title: "उद्यम", desc: "सीपलाई दिगो र नाफामूलक व्यवसायमा रूपान्तरण।" },
+        { title: "नवीनता", desc: "आधुनिक बजारअनुकूल उत्पादन र डिजाइन विकास।" },
+        { title: "पर्यटन", desc: "शिल्प समुदायलाई सांस्कृतिक पर्यटनसँग जोड्ने।" },
+        { title: "गरिमा", desc: "शिल्पी र स्थानीय उत्पादकलाई राष्ट्रिय सम्मान दिने।" }
+      ]
+    }
+  };
+
+  const t = content[language];
+
+  return (
+    <section id="about" style={{background: 'var(--ink)', color: 'var(--cream)', padding: '120px 0'}}>
+      <div className="wrap">
+        <div style={{textAlign: 'center', maxWidth: '800px', margin: '0 auto 80px'}}>
+          <div className="eyebrow" style={{justifyContent: 'center'}}>{t.title}</div>
+          <h2 className="stitle rv" style={{fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--cream)', lineHeight: '1.4', marginBottom: '32px'}}>{t.p1}</h2>
+          <p className="rv" style={{fontSize: '16px', color: 'rgba(255,255,255,0.6)', lineHeight: '1.8'}}>{t.p2}</p>
+        </div>
+        
+        <h3 className="stitle rv" style={{textAlign: 'center', color: 'var(--marigold)', fontSize: '24px', marginBottom: '40px'}}>{t.pillarsTitle}</h3>
+        
+        <div className="card-grid" style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px'}}>
+          {t.pillars.map((pillar, i) => (
+            <div key={i} className="info-card rv" style={{
+              background: 'rgba(255,255,255,0.03)', 
+              border: '1px solid rgba(255,255,255,0.05)',
+              padding: '40px 32px',
+              borderRadius: '20px',
+              backdropFilter: 'blur(10px)',
+              position: 'relative',
+              overflow: 'hidden'
+            }}>
+              {/* Subtle Dhaka Glow Effect on Hover */}
+              <div className="dhaka-hover-glow" style={{
+                position: 'absolute', inset: 0, opacity: 0, transition: 'opacity 0.4s',
+                background: 'linear-gradient(45deg, rgba(185,28,28,0.1), rgba(245,158,11,0.1))',
+                zIndex: 0
+              }}></div>
+              <div style={{position: 'relative', zIndex: 1}}>
+                <h3 style={{fontSize: '20px', marginBottom: '16px', color: 'var(--cream)', fontWeight: '600'}}>{pillar.title}</h3>
+                <p style={{color: 'rgba(255,255,255,0.6)', lineHeight: '1.7', fontSize: '15px'}}>{pillar.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
