@@ -38,20 +38,20 @@ const Navbar = () => {
       </nav>
 
       {/* App-Like Mobile Bottom Navigation */}
-      <div className="mobile-bottom-nav">
-        <a href="#about" className="bn-item">
+      <div className="mobile-dock">
+        <a href="#about" className="dock-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
           Show
         </a>
-        <a href="#crafts" className="bn-item">
+        <a href="#crafts" className="dock-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           Crafts
         </a>
-        <a href="#contest" className="bn-item active">
+        <a href="#contest" className="dock-btn active">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5c-2.2 0-4 1.8-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
           Apply
         </a>
-        <button onClick={toggleLanguage} className="bn-item" style={{background: 'transparent', border: 'none'}}>
+        <button onClick={toggleLanguage} className="dock-btn" style={{background: 'transparent', border: 'none'}}>
           <span className="bn-lang">{language === 'EN' ? 'NP' : 'EN'}</span>
           Lang
         </button>

@@ -40,7 +40,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.02}
     var(--marigold);}
 
 /* ══════ PRELOADER ══════ */
-#pre{position:fixed;inset:0;z-index:999;background:var(--madder);
+#pre{position:fixed;inset:0;z-index:9999;background:var(--madder);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   transition:opacity .7s ease,visibility .7s}
 #pre.done{opacity:0;visibility:hidden}
@@ -95,32 +95,45 @@ nav:not(.scrolled) .logo .txt .t{color:var(--marigold)}
   
   .mobile-dock { display: none; }
   @media(max-width:900px) {
-    .nav-links { display: none; }
+    .desktop-nav { display: none; }
     .nav-right { display: none; }
+    nav.scrolled {
+      background: rgba(246,239,226,.85);
+      border-bottom: none;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      padding: 10px 0;
+    }
     .mobile-dock {
       display: flex;
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(20,23,26,0.85);
+      background: rgba(246, 239, 226, 0.95);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      padding: 12px 24px;
+      padding: 12px 32px;
       border-radius: 40px;
-      gap: 32px;
+      width: 92%;
+      max-width: 440px;
+      justify-content: space-between;
+      gap: 0;
       z-index: 1000;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
     }
     .mobile-dock::before {
       content: "";
       position: absolute;
-      inset: -2px;
-      border-radius: 42px;
-      z-index: -1;
-      background: linear-gradient(60deg, #B91C1C, #111827, #F9FAFB, #B91C1C, #F59E0B, #111827, #B91C1C);
-      background-size: 300% 300%;
-      animation: dhaka-glow 12s ease-in-out infinite;
+      inset: 0;
+      border-radius: 40px;
+      padding: 1.5px;
+      background: repeating-linear-gradient(90deg, var(--madder) 0 20px, var(--marigold) 20px 26px, var(--indigo) 26px 40px, var(--brass) 40px 46px, var(--madder) 46px 66px);
+      background-size: 200% 100%;
+      animation: dhaka-glow 8s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
     .dock-btn {
       display: flex;
@@ -133,7 +146,7 @@ nav:not(.scrolled) .logo .txt .t{color:var(--marigold)}
       font-weight: 600;
       letter-spacing: 0.05em;
     }
-    .dock-btn.active { color: var(--marigold); }
+    .dock-btn.active { color: var(--madder); }
     .dock-btn svg { width: 22px; height: 22px; }
   }
 

@@ -34,20 +34,12 @@ const Hero = () => {
       <header className="hero">
         <div className="glow"></div>
         <div className="wrap">
-          <div className="hero-grid">
-            <div>
-              <div className="eyebrow">{t.eyebrow}</div>
-              <h1>{t.title1} <span className="hl">{t.title2}</span></h1>
-              <p className="lead">{t.lead}</p>
-              <p className="sub">{t.sub}</p>
-              <div className="hero-cta">
-                <a href="#about" className="btn btn-gold">{t.btn1} <span className="ar">&rarr;</span></a>
-                <a href="#about" className="btn btn-ghost">{t.btn2}</a>
-              </div>
-            </div>
+          <div className="hero-content" style={{textAlign: 'center', maxWidth: '900px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+            <div className="eyebrow">{t.eyebrow}</div>
+            <h1 style={{marginBottom: '10px'}}>{t.title1} <span className="hl">{t.title2}</span></h1>
             
-            {/* Cinematic Video Player with Animated Dhaka Border */}
-            <div className="video-wrapper rv">
+            {/* Cinematic Video Player Prominently Centered */}
+            <div className="video-wrapper rv" style={{margin: '30px auto 40px', width: '100%', maxWidth: '800px'}}>
               <div className="video-thumbnail" style={{padding: 0, border: 'none', background: 'transparent'}}>
                 <video 
                   src="/herovideo.mp4" 
@@ -55,11 +47,18 @@ const Hero = () => {
                   loop 
                   muted 
                   playsInline
-                  style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px'}}
+                  style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px', display: 'block'}}
                 />
               </div>
             </div>
 
+            <p className="lead" style={{maxWidth: '700px', margin: '0 auto 16px'}}>{t.lead}</p>
+            <p className="sub" style={{marginBottom: '0'}}>{t.sub}</p>
+            
+            <div className="hero-cta" style={{justifyContent: 'center', width: '100%'}}>
+              <a href="#about" className="btn btn-gold">{t.btn1} <span className="ar">&rarr;</span></a>
+              <a href="#about" className="btn btn-ghost">{t.btn2}</a>
+            </div>
           </div>
         </div>
         <div className="scrolldown"><span>{t.scroll}</span><span className="l"></span></div>
