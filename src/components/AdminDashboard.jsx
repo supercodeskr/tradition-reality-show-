@@ -94,7 +94,14 @@ const AdminDashboard = () => {
               <option>Filter by Category</option>
               <option>Textiles & Weaving</option>
               <option>Pottery & Ceramics</option>
-              <option>Wood & Metalwork</option>
+              <option>Wood & Metal Craft</option>
+              <option>Bamboo & Natural Fiber</option>
+              <option>Jewelry & Ornaments</option>
+              <option>Paper & Painting</option>
+              <option>Food & Agriculture</option>
+              <option>Beauty & Wellness</option>
+              <option>Music & Instruments</option>
+              <option>Other Traditional Crafts</option>
             </select>
           </div>
           <table style={{width: '100%', borderCollapse: 'collapse', textAlign: 'left'}}>

@@ -12,10 +12,10 @@ const About = () => {
       pillarsTitle: "Our 5 Core Pillars",
       pillars: [
         { title: "Heritage", desc: "Respecting and preserving Nepal's traditional knowledge." },
-        { title: "Enterprise", desc: "Transforming skills into sustainable and profitable businesses." },
-        { title: "Innovation", desc: "Developing products and designs suited for the modern market." },
-        { title: "Tourism", desc: "Connecting artisan communities with cultural tourism." },
-        { title: "Dignity", desc: "Bestowing national honor upon artisans and local producers." }
+        { title: "Skill", desc: "Showcasing artisanal craftsmanship and high-quality production." },
+        { title: "Enterprise", desc: "Transforming raw skills into sustainable, profitable businesses." },
+        { title: "Brand", desc: "Creating identity, packaging, and modern market presentation." },
+        { title: "Community", desc: "Ensuring social impact, sustainability, and inclusivity." }
       ]
     },
     NP: {
@@ -24,11 +24,11 @@ const About = () => {
       p2: "बुनकर, कुमाल, धातुकर्मी, चित्रकार, र वाद्ययन्त्र निर्माताका हातमा नेपालको गहिरो पहिचान जीवित छ। तर उनीहरूसँग बजार पहुँच र ब्रान्डिङको कमी छ। १० हप्तासम्म चल्ने यस रियालिटी प्रतिस्पर्धामा देशभरका शिल्पीहरूले आफ्नो कला, ब्रान्डिङ, र बजार परीक्षणका चुनौतीहरूको सामना गर्नेछन्। अन्तमा, एक जनाले जित्नेछन्— \"नेपालको उत्कृष्ट परम्परागत उद्यमी\" को ताज!",
       pillarsTitle: "हाम्रा ५ मुख्य आधारस्तम्भहरू (Our Pillars)",
       pillars: [
-        { title: "सम्पदा", desc: "नेपालको परम्परागत ज्ञानको सम्मान र संरक्षण।" },
-        { title: "उद्यम", desc: "सीपलाई दिगो र नाफामूलक व्यवसायमा रूपान्तरण।" },
-        { title: "नवीनता", desc: "आधुनिक बजारअनुकूल उत्पादन र डिजाइन विकास।" },
-        { title: "पर्यटन", desc: "शिल्प समुदायलाई सांस्कृतिक पर्यटनसँग जोड्ने।" },
-        { title: "गरिमा", desc: "शिल्पी र स्थानीय उत्पादकलाई राष्ट्रिय सम्मान दिने।" }
+        { title: "सम्पदा (Heritage)", desc: "नेपालको परम्परागत ज्ञानको सम्मान र संरक्षण।" },
+        { title: "सिप (Skill)", desc: "हस्तकौशल, शिल्पकला र उत्पादनको गुणस्तर।" },
+        { title: "उद्यम (Enterprise)", desc: "सीपलाई दिगो र नाफामूलक व्यवसायमा रूपान्तरण।" },
+        { title: "ब्रान्ड (Brand)", desc: "पहिचान, प्याकेजिङ र आधुनिक बजार प्रस्तुति।" },
+        { title: "समुदाय (Community)", desc: "सामाजिक प्रभाव, दिगोपना र समावेशिता।" }
       ]
     }
   };
