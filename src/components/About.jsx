@@ -36,36 +36,36 @@ const About = () => {
   const t = content[language];
 
   return (
-    <section id="about" style={{background: 'var(--ink)', color: 'var(--cream)', padding: '120px 0'}}>
+    <section id="about" style={{background: 'var(--cream)', color: 'var(--ink)', padding: '120px 0'}}>
       <div className="wrap">
         <div style={{textAlign: 'center', maxWidth: '800px', margin: '0 auto 80px'}}>
-          <div className="eyebrow" style={{justifyContent: 'center'}}>{t.title}</div>
-          <h2 className="stitle rv" style={{fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--cream)', lineHeight: '1.4', marginBottom: '32px'}}>{t.p1}</h2>
-          <p className="rv" style={{fontSize: '16px', color: 'rgba(255,255,255,0.6)', lineHeight: '1.8'}}>{t.p2}</p>
+          <div className="eyebrow" style={{justifyContent: 'center', color: 'var(--madder)', borderColor: 'rgba(160, 31, 40, 0.2)'}}>{t.title}</div>
+          <h2 className="stitle rv" style={{fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--ink)', lineHeight: '1.4', marginBottom: '32px'}}>{t.p1}</h2>
+          <p className="rv" style={{fontSize: '16px', color: 'var(--muted)', lineHeight: '1.8'}}>{t.p2}</p>
         </div>
         
-        <h3 className="stitle rv" style={{textAlign: 'center', color: 'var(--marigold)', fontSize: '24px', marginBottom: '40px'}}>{t.pillarsTitle}</h3>
+        <h3 className="stitle rv" style={{textAlign: 'center', color: 'var(--madder)', fontSize: '24px', marginBottom: '40px'}}>{t.pillarsTitle}</h3>
         
         <div className="card-grid" style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px'}}>
           {t.pillars.map((pillar, i) => (
             <div key={i} className="info-card rv" style={{
-              background: 'rgba(255,255,255,0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)',
+              background: '#ffffff', 
+              border: '1px solid rgba(160, 31, 40, 0.1)',
               padding: '40px 32px',
               borderRadius: '20px',
-              backdropFilter: 'blur(10px)',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.03)',
               position: 'relative',
               overflow: 'hidden'
             }}>
               {/* Subtle Dhaka Glow Effect on Hover */}
               <div className="dhaka-hover-glow" style={{
                 position: 'absolute', inset: 0, opacity: 0, transition: 'opacity 0.4s',
-                background: 'linear-gradient(45deg, rgba(185,28,28,0.1), rgba(245,158,11,0.1))',
+                background: 'linear-gradient(45deg, rgba(185,28,28,0.05), rgba(245,158,11,0.05))',
                 zIndex: 0
               }}></div>
               <div style={{position: 'relative', zIndex: 1}}>
-                <h3 style={{fontSize: '20px', marginBottom: '16px', color: 'var(--cream)', fontWeight: '600'}}>{pillar.title}</h3>
-                <p style={{color: 'rgba(255,255,255,0.6)', lineHeight: '1.7', fontSize: '15px'}}>{pillar.desc}</p>
+                <h3 style={{fontSize: '20px', marginBottom: '16px', color: 'var(--ink)', fontWeight: '600'}}>{pillar.title}</h3>
+                <p style={{color: 'var(--muted)', lineHeight: '1.7', fontSize: '15px'}}>{pillar.desc}</p>
               </div>
             </div>
           ))}

@@ -44,11 +44,11 @@ const Journey = () => {
   const t = content[language];
 
   return (
-    <section id="journey" style={{background: "var(--cream2)", padding: "100px 0"}}>
+    <section id="journey" style={{background: "#ffffff", padding: "100px 0"}}>
       <div className="wrap">
         <div className="rv" style={{textAlign: "center", marginBottom: "60px"}}>
-          <span className="kick">{t.kick}</span>
-          <h2 className="t">{t.title1} <span className="hl" style={{color: "var(--madder)"}}>{t.title2}</span></h2>
+          <span className="kick" style={{color: "var(--marigold)"}}>{t.kick}</span>
+          <h2 className="t" style={{color: "var(--ink)"}}>{t.title1} <span className="hl" style={{color: "var(--madder)"}}>{t.title2}</span></h2>
         </div>
         <div className="jrow" style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "24px"}}>
           {[
@@ -57,8 +57,8 @@ const Journey = () => {
             { phase: t.p3, title: t.t3, desc: t.d3 },
             { phase: t.p4, title: t.t4, desc: t.d4 }
           ].map((item, i) => (
-            <div key={i} className="jc rv" style={{background: "var(--cream)", padding: "40px 30px", borderRadius: "16px", borderTop: "4px solid var(--marigold)", boxShadow: "0 10px 30px rgba(0,0,0,0.05)"}}>
-              <div className="w" style={{color: "var(--madder)", fontWeight: "bold", fontSize: "14px", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px"}}>{item.phase}</div>
+            <div key={i} className="jc rv" style={{background: "var(--cream)", padding: "40px 30px", borderRadius: "16px", borderTop: "4px solid var(--madder)", boxShadow: "0 10px 30px rgba(0,0,0,0.05)"}}>
+              <div className="w" style={{color: "var(--marigold)", fontWeight: "bold", fontSize: "14px", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px"}}>{item.phase}</div>
               <h3 style={{fontSize: "24px", color: "var(--ink)", marginBottom: "16px"}}>{item.title}</h3>
               <p style={{color: "var(--muted)", lineHeight: "1.6"}}>{item.desc}</p>
             </div>

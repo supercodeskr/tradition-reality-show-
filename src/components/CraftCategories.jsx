@@ -50,17 +50,24 @@ const CraftCategories = () => {
   const t = content[language];
 
   return (
-    <section id="crafts" className="crafts">
+    <section id="crafts" className="crafts" style={{background: 'var(--cream2)', padding: '100px 0'}}>
       <div className="wrap">
-        <h2 className="stitle cream rv" style={{textAlign: "center", marginBottom: "60px"}}>{t.title}</h2>
+        <h2 className="stitle rv" style={{textAlign: "center", marginBottom: "60px", color: 'var(--ink)'}}>{t.title}</h2>
         <div className="cat-grid">
           {t.cats.map((c, i) => (
-            <div key={i} className="cat rv">
-              <div className="ic">
+            <div key={i} className="cat rv" style={{
+              background: '#ffffff',
+              border: '1px solid rgba(160, 31, 40, 0.1)',
+              padding: '30px',
+              borderRadius: '16px',
+              textAlign: 'center',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.05)'
+            }}>
+              <div className="ic" style={{color: 'var(--marigold)', marginBottom: '16px'}}>
                 {icons[c.id]}
               </div>
-              <h3>{c.title}</h3>
-              <p>{c.desc}</p>
+              <h3 style={{color: 'var(--ink)', fontSize: '20px', marginBottom: '12px'}}>{c.title}</h3>
+              <p style={{color: 'var(--muted)', fontSize: '15px'}}>{c.desc}</p>
             </div>
           ))}
         </div>
