@@ -107,33 +107,40 @@ const AdminDashboard = () => {
           <table style={{width: '100%', borderCollapse: 'collapse', textAlign: 'left'}}>
             <thead>
               <tr style={{background: '#1f2937', color: '#9ca3af', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px'}}>
-                <th style={{padding: '16px 24px'}}>Applicant Name</th>
-                <th style={{padding: '16px 24px'}}>Craft Category</th>
-                <th style={{padding: '16px 24px'}}>Location</th>
-                <th style={{padding: '16px 24px'}}>Date Applied</th>
+                <th style={{padding: '16px 24px'}}>Applicant Info</th>
+                <th style={{padding: '16px 24px'}}>Contact</th>
+                <th style={{padding: '16px 24px'}}>Craft & Business</th>
+                <th style={{padding: '16px 24px'}}>Pitch Video</th>
                 <th style={{padding: '16px 24px'}}>Status</th>
                 <th style={{padding: '16px 24px'}}>Action</th>
               </tr>
             </thead>
             <tbody>
               {[
-                { name: 'Suman Bishwakarma', craft: 'Metalwork / Sculptures', loc: 'Lalitpur', date: 'Aug 03, 2026', status: 'Pending Review', color: '#f59e0b' },
-                { name: 'Prajapati Ceramics', craft: 'Pottery & Ceramics', loc: 'Bhaktapur', date: 'Aug 02, 2026', status: 'Shortlisted', color: '#10b981' },
-                { name: 'Nima Sherpa', craft: 'Textiles & Weaving', loc: 'Solukhumbu', date: 'Aug 01, 2026', status: 'Pending Review', color: '#f59e0b' },
-                { name: 'Gopal Gandharva', craft: 'Music & Instruments', loc: 'Tanahun', date: 'Jul 30, 2026', status: 'Rejected', color: '#ef4444' },
-                { name: 'Anita Chitrakar', craft: 'Paper & Painting', loc: 'Kathmandu', date: 'Jul 29, 2026', status: 'Shortlisted', color: '#10b981' },
+                { name: 'Suman Bishwakarma', loc: 'Lalitpur', phone: '+977 9841123456', craft: 'Metalwork & Sculptures', biz: 'Patan Metal Arts', video: 'youtube.com/watch?v=123', status: 'Pending Review', color: '#f59e0b' },
+                { name: 'Prajapati Ceramics', loc: 'Bhaktapur', phone: '+977 9801122334', craft: 'Pottery & Ceramics', biz: 'Bhaktapur Clay Co.', video: 'drive.google.com/file/...', status: 'Shortlisted', color: '#10b981' },
+                { name: 'Nima Sherpa', loc: 'Solukhumbu', phone: '+977 9851099887', craft: 'Textiles & Weaving', biz: 'Himalayan Looms', video: 'youtube.com/watch?v=456', status: 'Pending Review', color: '#f59e0b' },
+                { name: 'Gopal Gandharva', loc: 'Tanahun', phone: '+977 9812345678', craft: 'Music & Instruments', biz: '-', video: 'youtube.com/watch?v=789', status: 'Rejected', color: '#ef4444' },
+                { name: 'Anita Chitrakar', loc: 'Kathmandu', phone: '+977 9841000000', craft: 'Paper & Painting', biz: 'Nepali Thangka Arts', video: 'drive.google.com/file/...', status: 'Shortlisted', color: '#10b981' },
               ].map((row, i) => (
                 <tr key={i} style={{borderBottom: '1px solid #1f2937', fontSize: '14px'}}>
-                  <td style={{padding: '16px 24px', fontWeight: '500'}}>{row.name}</td>
-                  <td style={{padding: '16px 24px', color: '#9ca3af'}}>{row.craft}</td>
-                  <td style={{padding: '16px 24px', color: '#9ca3af'}}>{row.loc}</td>
-                  <td style={{padding: '16px 24px', color: '#9ca3af'}}>{row.date}</td>
+                  <td style={{padding: '16px 24px'}}>
+                    <div style={{fontWeight: '600', color: '#fff'}}>{row.name}</div>
+                    <div style={{fontSize: '12px', color: '#9ca3af', marginTop: '4px'}}>{row.loc}</div>
+                  </td>
+                  <td style={{padding: '16px 24px', color: '#9ca3af'}}>{row.phone}</td>
+                  <td style={{padding: '16px 24px'}}>
+                    <div style={{color: '#e5e7eb'}}>{row.craft}</div>
+                    <div style={{fontSize: '12px', color: '#9ca3af', marginTop: '4px'}}>{row.biz}</div>
+                  </td>
+                  <td style={{padding: '16px 24px'}}>
+                    <a href={`https://${row.video}`} target="_blank" rel="noreferrer" style={{color: '#3b82f6', textDecoration: 'none'}}>View Video &rarr;</a>
+                  </td>
                   <td style={{padding: '16px 24px'}}>
                     <span style={{background: `${row.color}20`, color: row.color, padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600'}}>{row.status}</span>
                   </td>
-                  <td style={{padding: '16px 24px', display: 'flex', gap: '16px'}}>
-                    <button style={{background: 'transparent', border: 'none', color: '#3b82f6', cursor: 'pointer', fontWeight: '500', padding: 0}}>View Profile</button>
-                    <button style={{background: 'transparent', border: 'none', color: '#9ca3af', cursor: 'pointer', fontWeight: '500', padding: 0}}>Edit</button>
+                  <td style={{padding: '16px 24px', display: 'flex', gap: '16px', alignItems: 'center', height: '100%'}}>
+                    <button style={{background: 'transparent', border: 'none', color: '#3b82f6', cursor: 'pointer', fontWeight: '500', padding: 0}}>Review</button>
                   </td>
                 </tr>
               ))}

@@ -11,8 +11,9 @@ import Team from "./components/Team";
 import Footer from "./components/Footer";
 import Preloader from "./components/Preloader";
 import AdminDashboard from "./components/AdminDashboard";
+import ApplicationModal from "./components/ApplicationModal";
 
-const MainApp = () => {
+const MainApp = ({ onOpenApplyModal }) => {
   const { language } = useContext(LanguageContext);
   
   return (
@@ -32,24 +33,24 @@ const MainApp = () => {
         zIndex: 9999
       }}></div>
       
-      <Navbar />
+      <Navbar onOpenApplyModal={onOpenApplyModal} />
       <Hero />
       <About />
       <Team />
       <Journey />
       <CraftCategories />
-      <Contestant />
+      <Contestant onOpenApplyModal={onOpenApplyModal} />
       <Footer />
     </div>
   );
 };
 
-const SponsorPage = () => {
+const SponsorPage = ({ onOpenApplyModal }) => {
   const { language } = useContext(LanguageContext);
   return (
     <div className={language === "NP" ? "lang-np" : ""}>
       <Preloader />
-      <Navbar />
+      <Navbar onOpenApplyModal={onOpenApplyModal} />
       <div style={{paddingTop: "80px"}}>
         <Partner />
       </div>
@@ -60,6 +61,7 @@ const SponsorPage = () => {
 
 function App() {
   const [currentRoute, setCurrentRoute] = useState("home");
+  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
 
   useEffect(() => {
     const handleHash = () => {
@@ -101,7 +103,16 @@ function App() {
 
   return (
     <LanguageProvider>
-      {currentRoute === "sponsor" ? <SponsorPage /> : <MainApp />}
+      {currentRoute === "sponsor" ? (
+        <SponsorPage onOpenApplyModal={() => setIsApplyModalOpen(true)} />
+      ) : (
+        <MainApp onOpenApplyModal={() => setIsApplyModalOpen(true)} />
+      )}
+      
+      <ApplicationModal 
+        isOpen={isApplyModalOpen} 
+        onClose={() => setIsApplyModalOpen(false)} 
+      />
     </LanguageProvider>
   );
 }
